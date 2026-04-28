@@ -1,0 +1,6 @@
+{
+  "name": "台銀匯率財務監控助手",
+  "description": "自動追蹤台灣銀行每日 16:00 美金、港幣、日幣、人民幣、歐元之結匯即期賣出匯率，提供財務人員數據分析與歷史趨勢。",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

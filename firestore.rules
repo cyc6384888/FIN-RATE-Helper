@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidRate(data) {
+      return data.currency is string && 
+             data.currency.size() <= 10 &&
+             data.spotBuy is number &&
+             data.spotSell is number &&
+             data.timestamp is timestamp &&
+             data.dateStr is string &&
+             data.userId == request.auth.uid;
+    }
+
+    match /rates_history/{rateId} {
+      // Allow any signed in user to read historical rates
+      allow read: if isSignedIn();
+      
+      // Strict creation check
+      allow create: if isSignedIn() && 
+                      isValidRate(request.resource.data) &&
+                      request.resource.data.timestamp == request.time;
+      
+      allow update: if false; // History should be immutable
+      allow delete: if false;
+    }
+  }
+}

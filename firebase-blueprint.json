@@ -1,0 +1,24 @@
+{
+  "entities": {
+    "RateHistory": {
+      "title": "Rate History",
+      "description": "Historical record of exchange rates.",
+      "type": "object",
+      "properties": {
+        "currency": { "type": "string", "description": "Currency code (e.g., USD)" },
+        "spotBuy": { "type": "number", "description": "Spot buying rate" },
+        "spotSell": { "type": "number", "description": "Spot selling rate" },
+        "timestamp": { "type": "string", "format": "date-time", "description": "Time of data capture" },
+        "dateStr": { "type": "string", "description": "YYYY-MM-DD string for daily uniqueness" },
+        "userId": { "type": "string", "description": "UID of the user who logged the data" }
+      },
+      "required": ["currency", "spotBuy", "spotSell", "timestamp", "dateStr", "userId"]
+    }
+  },
+  "firestore": {
+    "rates_history": {
+      "schema": "RateHistory",
+      "description": "Collection of historical bank rates."
+    }
+  }
+}
